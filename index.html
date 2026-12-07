@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KICS | KOMISS International Collaboration Symposium</title>
+<style>
+:root{--navy:#0b1630;--blue:#1b5ccc;--cyan:#35c0f0;--ink:#1c2536;--mute:#5c6880;--line:#e2e7ef;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nanum Gothic","NanumGothic","Malgun Gothic",Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1800px;margin:0 auto;padding:0 32px}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:28px;padding-top:32px;padding-bottom:32px}
+header strong{font-size:56px;line-height:1;color:var(--cyan);letter-spacing:1px}
+header span{font-size:20px;line-height:1.35}
+.bar{display:flex;gap:12px;align-items:center;padding:20px 0}
+.bar input,.bar select{height:44px;border:1px solid #c6cfdd;border-radius:6px;background:#fff;padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+.bar input{flex:1;max-width:420px;min-width:0}
+#count{margin-left:auto;color:var(--mute);font-size:15px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding:0 0 56px;margin:0;list-style:none}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}}
+@media(min-width:1680px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{display:block}
+.cover{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;transition:background .15s}
+.card:hover .cover{background:#16306b}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover.pic{padding:0}
+.cover b{font-size:30px;line-height:1;color:var(--cyan)}
+.cover b small{font-size:14px}
+.cover i{font-style:normal;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.card h2{font-size:16px;line-height:1.4;margin:10px 0 4px;overflow-wrap:anywhere}
+.card:hover h2{color:var(--blue)}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.empty{padding:40px 0 80px;color:var(--mute)}
+#detail{max-width:1080px;margin:0 auto;padding:24px 0 64px}
+.back{display:inline-block;padding:10px 0;color:var(--blue);font-weight:700}
+.player{aspect-ratio:16/9;background:var(--navy);color:#fff;border-radius:8px;overflow:hidden;display:grid;place-items:center;margin:8px 0 24px}
+.player video{width:100%;height:100%;background:#000}
+#detail h1{font-size:30px;line-height:1.3;margin:4px 0 20px;overflow-wrap:anywhere}
+.no{color:var(--blue);font-weight:700}
+dl{display:grid;grid-template-columns:130px 1fr;margin:0;border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:24px}
+.pn a{padding:12px 18px;border:1px solid #c6cfdd;border-radius:6px;background:#fff}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--mute);font-size:14px;padding:24px 0}
+.soc{background:#fff}
+.soc .wrap{padding-top:14px;padding-bottom:14px}
+.soc img{height:40px;display:block}
+.cover{position:relative}
+.cover .ph{position:absolute;right:0;bottom:0;height:100%;width:46%;object-fit:cover;object-position:top}
+.cover.has i{max-width:52%}
+.notice{background:#e8f1fc;border-radius:8px;padding:16px 20px;margin:0 0 24px;font-size:15px}
+.notice p{margin:0}.notice p+p{margin-top:8px}
+.who{display:flex;gap:20px;align-items:flex-start;margin:0 0 20px}
+.who img{width:150px;border-radius:8px;flex:none}
+.who h2{font-size:22px;margin:0 0 4px}.who p{margin:0;color:var(--mute)}
+.mods{display:flex;flex-wrap:wrap;gap:20px 28px}
+.mod{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;width:190px}
+.mod img{width:120px;height:120px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 30%;background:#dde4ee}
+.mod small{display:block;color:var(--mute);font-size:14px}
+details{margin-top:28px;border:1px solid #c6cfdd;border-radius:8px;background:#fff}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:var(--blue)}
+.cv{padding:0 20px 20px;overflow-wrap:anywhere}
+.cv h3,.cv .section-title,.cv .title1,.cv .title2{font-size:17px;font-weight:700;margin:20px 0 8px}
+.cv .main-tt,.cv .container>h3:first-child{display:none}
+.cv .description{flex:1}
+.cv ul{margin:0;padding-left:20px}.cv li{margin:6px 0}
+.cv p{margin:8px 0}
+.cv .item{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
+.cv .year{flex:0 0 130px;color:var(--mute)}
+.cv .date,.cv .location{color:var(--mute)}
+.cv .position .date,.cv .position .location{display:block;margin:0}
+.cv .bullet,.cv .bullet2{display:none}
+.crop{flex:none;width:150px;height:200px;border-radius:8px;background-size:750px auto;background-position:-45px -37px}
+.cv .qualifications_wrap{list-style:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.cv .qualifications_wrap li{margin:0}.cv .mm,.cv .hl{font-weight:700}
+.cv li>span{display:inline}.cv li>span+span{margin-left:8px}
+[hidden]{display:none!important}
+@media(max-width:599px){
+ .wrap{padding:0 16px}
+ header .wrap{gap:14px;padding-top:20px;padding-bottom:20px}
+ header strong{font-size:36px} header span{font-size:14px}
+ .bar{flex-wrap:wrap}.bar input{flex:1 1 100%;max-width:none}
+ .grid{gap:22px 12px}.cover{padding:9px 10px}.cover b{font-size:22px}.cover i{font-size:12px}
+ .card h2{font-size:14px}.card p{font-size:13px}
+ .soc img{height:32px}.who img{width:104px}.who h2{font-size:18px}.cv .item{display:block}.notice{font-size:14px}
+ #detail h1{font-size:22px} dl{grid-template-columns:112px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="soc"><div class="wrap"><img src="https://uniyun.org/komisswebinar/images/logo.png" alt="Korean Minimally Invasive Spine Surgery Society"></div></div>
+<header><a class="wrap" href="#"><strong>KICS</strong><span>KOMISS International<br>Collaboration Symposium</span></a></header>
+<main class="wrap">
+ <section id="list">
+  <div class="bar">
+   <input id="q" type="search" placeholder="Search title or speaker" aria-label="Search title or speaker">
+   <select id="y" aria-label="Year"><option value="">All years</option></select>
+   <span id="count" aria-live="polite"></span>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <p class="empty" id="empty" hidden>No lectures match your search.</p>
+ </section>
+ <article id="detail" hidden></article>
+</main>
+<footer><div class="wrap">KOMISS Webinar<br>Contact: 82-2-2273-8550 / medbox9275@gmail.com</div></footer>
+<script src="lectures.js"></script>
+<script>
+const TBA='Lecture details coming soon',L=window.LECTURES,$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ord=n=>{if(isNaN(n))return'';const t=n%100;return t>10&&t<14?'th':['th','st','nd','rd'][n%10]||'th'};
+const day=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
+[...new Set(L.map(x=>(x.date||'').slice(0,4)).filter(Boolean))].forEach(v=>$('y').add(new Option(v,v)));
+function list(){
+ const q=$('q').value.trim().toLowerCase(),y=$('y').value;
+ const r=L.filter(x=>(!y||(x.date||'').startsWith(y))&&(!q||(x.title+' '+x.speaker).toLowerCase().includes(q)));
+ $('grid').innerHTML=r.map(x=>`<li><a class="card" href="#${x.no}">${x.thumb?`<div class="cover pic"><img src="${esc(x.thumb)}" alt="" loading="lazy"></div>`:`<div class="cover has"><b>${x.no}<small>${ord(x.no)}</small></b><i>${esc(x.speaker)}</i>${x.photo?`<img class="ph" src="${P(esc(x.photo))}" alt="" loading="lazy">`:""}</div>`}<h2>${esc(x.title||TBA)}</h2><p>${day(x.date)}</p></a></li>`).join('');
+ $('count').textContent=r.length+(r.length===1?' lecture':' lectures');$('empty').hidden=r.length>0;
+}
+let hls;
+function play(url){
+ const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';
+ const box=$('player');box.replaceChildren(v);
+ const fail=()=>{box.textContent='This video cannot be played right now.'};
+ if(!/\.m3u8(\?|$)/.test(url)||v.canPlayType('application/vnd.apple.mpegurl')){v.onerror=fail;v.src=url;return}
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js';s.onerror=fail;
+ s.onload=()=>{if(!v.isConnected)return;if(!Hls.isSupported())return fail();hls=new Hls();hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()});hls.loadSource(url);hls.attachMedia(v)};
+ document.head.append(s);
+}
+function route(){
+ if(hls){hls.destroy();hls=null}
+ const i=L.findIndex(x=>String(x.no)===location.hash.slice(1)),x=L[i];
+ $('list').hidden=!!x;$('detail').hidden=!x;$('detail').innerHTML='';
+ if(!x)return;
+ const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'',p=L[i+1],n=L[i-1];
+ $('detail').innerHTML=`<a class="back" href="#">&larr; All lectures</a><div class="player" id="player">Video coming soon</div><div class="no">${x.no}${ord(x.no)} KICS</div><h1>${esc(x.title||TBA)}</h1><div class="notice"><p lang="ko">대한최소침습척추학회 종신회원이라면 학술대회 영상을 무료로 다시 보실 수 있습니다!<br>지금 종신회원 가입하고 학술대회 다시 보기 혜택을 누리세요.</p><p>If you are a lifetime member of Korean Minimally Invasive Spine Surgery Society, you can watch the conference video again for free!<br>Sign up for lifetime membership now and enjoy the benefits of watching the conference again!</p></div><div class="who">${x.crop?`<div class="crop" style="background-image:url('${P(esc(x.crop))}')"></div>`:''}${x.photo?`<img src="${P(esc(x.photo))}" alt="">`:''}${x.speaker?`<div><p>${x.speaker.includes(', ')&&!x.title?'Speakers':'Invited Speaker'}</p><h2>${esc(x.speaker)}</h2><p>${esc(x.affiliation)}</p></div>`:''}</div><dl>${row('Level',x.online?'Basic / Advanced':'')}${row('Date',day(x.date)+(x.time?' / '+esc(x.time):''))}${row('Arrangement',x.online?'Online (Zoom)':'')}${row('Moderators',x.moderators.length?'<div class="mods">'+x.moderators.map(m=>`<div class="mod">${m.photo?`<img src="${P(esc(m.photo))}" alt="">`:''}<div>${esc(m.name)}<small>${esc(m.aff)}</small></div></div>`).join('')+'</div>':'')}</dl>${x.cv?`<details><summary>Curriculum Vitae</summary><div class="cv">${x.cv}</div></details>`:''}<nav class="pn">${p?`<a href="#${p.no}">&larr; ${p.no}${ord(p.no)}</a>`:'<span></span>'}${n?`<a href="#${n.no}">${n.no}${ord(n.no)} &rarr;</a>`:''}</nav>`;
+ if(x.video)play(x.video);scrollTo(0,0);
+}
+$('q').oninput=list;$('y').onchange=list;addEventListener('hashchange',route);list();route();
+</script>
+</body>
+</html>

@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>KICS | KOMISS International Collaboration Symposium</title>
+<!-- 글꼴: Pretendard (무료, SIL Open Font License 1.1 — 상업 사용 가능) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--navy:#0b1630;--blue:#1b5ccc;--cyan:#35c0f0;--ink:#1c2536;--mute:#5c6880;--line:#e2e7ef;--bg:#f5f7fa}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nanum Gothic","NanumGothic","Malgun Gothic",Arial,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Nanum Gothic","Malgun Gothic",Arial,sans-serif;line-height:1.5}
+button,input,select,textarea{font-family:inherit}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .wrap{max-width:1800px;margin:0 auto;padding:0 32px}
@@ -25,6 +29,8 @@ header span{font-size:20px;line-height:1.35}
 @media(min-width:1200px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}}
 @media(min-width:1680px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .card{display:block}
+.cover.pic{position:relative}.rb{color:var(--blue);font-weight:800;margin-right:6px;white-space:nowrap}.rb sup{font-size:10px;vertical-align:0;position:relative;top:-.6em;margin-left:1px}
+@media(max-width:599px){.rb small{font-size:10px}}
 .cover{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;transition:background .15s}
 .card:hover .cover{background:#16306b}
 .cover img{width:100%;height:100%;object-fit:cover}
@@ -59,6 +65,12 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--mute);font-s
 .who{display:flex;gap:20px;align-items:flex-start;margin:0 0 20px}
 .who img{width:150px;border-radius:8px;flex:none}
 .who h2{font-size:22px;margin:0 0 4px}.who p{margin:0;color:var(--mute)}
+.spk{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:28px;align-items:start;margin:24px 0 0}
+.spk .top{display:flex;gap:16px;align-items:flex-start}.spk .pic img{width:140px;border-radius:8px;display:block}.spk .top dl{flex:1;margin:0}
+.spk .who{display:block;margin:14px 0 0}
+.spk .cv{padding:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 20px 16px}
+.spk+.notice{margin:24px 0 0}
+@media(max-width:599px){.spk{grid-template-columns:1fr}.spk .top{flex-direction:column}.spk .pic img{width:120px}.spk .top dl{width:100%}}
 .mods{display:flex;flex-wrap:wrap;gap:20px 28px}
 .mod{display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;width:190px}
 .mod img{width:120px;height:120px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 30%;background:#dde4ee}
@@ -94,7 +106,7 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
 </style>
 </head>
 <body>
-<div class="soc"><div class="wrap"><img src="https://uniyun.org/komisswebinar/images/logo.png" alt="Korean Minimally Invasive Spine Surgery Society"></div></div>
+<div class="soc"><div class="wrap"><img src="images/logo.png" alt="Korean Minimally Invasive Spine Surgery Society"></div></div>
 <header><a class="wrap" href="#"><strong>KICS</strong><span>KOMISS International<br>Collaboration Symposium</span></a></header>
 <main class="wrap">
  <section id="list">
@@ -119,7 +131,7 @@ const day=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric
 function list(){
  const q=$('q').value.trim().toLowerCase(),y=$('y').value;
  const r=L.filter(x=>(!y||(x.date||'').startsWith(y))&&(!q||(x.title+' '+x.speaker).toLowerCase().includes(q)));
- $('grid').innerHTML=r.map(x=>`<li><a class="card" href="#${x.no}">${x.thumb?`<div class="cover pic"><img src="${esc(x.thumb)}" alt="" loading="lazy"></div>`:`<div class="cover has"><b>${x.no}<small>${ord(x.no)}</small></b><i>${esc(x.speaker)}</i>${x.photo?`<img class="ph" src="${P(esc(x.photo))}" alt="" loading="lazy">`:""}</div>`}<h2>${esc(x.title||TBA)}</h2><p>${day(x.date)}</p></a></li>`).join('');
+ $('grid').innerHTML=r.map(x=>`<li><a class="card" href="#${x.no}">${x.thumb?`<div class="cover pic"><img src="${esc(x.thumb)}" alt="" loading="lazy"></div>`:`<div class="cover has"><b>${x.no}<small>${ord(x.no)}</small></b><i>${esc(x.speaker)}</i>${x.photo?`<img class="ph" src="${P(esc(x.photo))}" alt="" loading="lazy">`:""}</div>`}<h2><span class="rb">${esc(String(x.no))}</span>${esc(x.title||TBA)}</h2><p>${day(x.date)}</p></a></li>`).join('');
  $('count').textContent=r.length+(r.length===1?' lecture':' lectures');$('empty').hidden=r.length>0;
 }
 let hls;
@@ -138,7 +150,7 @@ function route(){
  $('list').hidden=!!x;$('detail').hidden=!x;$('detail').innerHTML='';
  if(!x)return;
  const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'',p=L[i+1],n=L[i-1];
- $('detail').innerHTML=`<a class="back" href="#">&larr; All lectures</a><div class="player" id="player">Video coming soon</div><div class="no">${x.no}${ord(x.no)} KICS</div><h1>${esc(x.title||TBA)}</h1><div class="notice"><p lang="ko">대한최소침습척추학회 종신회원이라면 학술대회 영상을 무료로 다시 보실 수 있습니다!<br>지금 종신회원 가입하고 학술대회 다시 보기 혜택을 누리세요.</p><p>If you are a lifetime member of Korean Minimally Invasive Spine Surgery Society, you can watch the conference video again for free!<br>Sign up for lifetime membership now and enjoy the benefits of watching the conference again!</p></div><div class="who">${x.crop?`<div class="crop" style="background-image:url('${P(esc(x.crop))}')"></div>`:''}${x.photo?`<img src="${P(esc(x.photo))}" alt="">`:''}${x.speaker?`<div><p>${x.speaker.includes(', ')&&!x.title?'Speakers':'Invited Speaker'}</p><h2>${esc(x.speaker)}</h2><p>${esc(x.affiliation)}</p></div>`:''}</div><dl>${row('Level',x.online?'Basic / Advanced':'')}${row('Date',day(x.date)+(x.time?' / '+esc(x.time):''))}${row('Arrangement',x.online?'Online (Zoom)':'')}${row('Moderators',x.moderators.length?'<div class="mods">'+x.moderators.map(m=>`<div class="mod">${m.photo?`<img src="${P(esc(m.photo))}" alt="">`:''}<div>${esc(m.name)}<small>${esc(m.aff)}</small></div></div>`).join('')+'</div>':'')}</dl>${x.cv?`<details><summary>Curriculum Vitae</summary><div class="cv">${x.cv}</div></details>`:''}<nav class="pn">${p?`<a href="#${p.no}">&larr; ${p.no}${ord(p.no)}</a>`:'<span></span>'}${n?`<a href="#${n.no}">${n.no}${ord(n.no)} &rarr;</a>`:''}</nav>`;
+ $('detail').innerHTML=`<a class="back" href="#">&larr; All lectures</a><div class="player" id="player">Video coming soon</div><div class="no">${x.no}${ord(x.no)} KICS</div><h1>${esc(x.title||TBA)}</h1><dl>${row('Moderators',x.moderators.length?'<div class="mods">'+x.moderators.map(m=>`<div class="mod">${m.photo?`<img src="${P(esc(m.photo))}" alt="">`:''}<div>${esc(m.name)}<small>${esc(m.aff)}</small></div></div>`).join('')+'</div>':'')}</dl><div class="spk"><div class="spkL"><div class="top"><div class="pic">${x.crop?`<div class="crop" style="background-image:url('${P(esc(x.crop))}')"></div>`:''}${x.photo?`<img src="${P(esc(x.photo))}" alt="">`:''}</div><dl>${row('Level',x.online?'Basic / Advanced':'')}${row('Date',day(x.date)+(x.time?' / '+esc(x.time):''))}${row('Arrangement',x.online?'Online (Zoom)':'')}</dl></div><div class="who">${x.speaker?`<div><p>${x.speaker.includes(', ')&&!x.title?'Speakers':'Invited Speaker'}</p><h2>${esc(x.speaker)}</h2><p>${esc(x.affiliation)}</p></div>`:''}</div></div>${x.cv?`<div class="cv">${x.cv}</div>`:`<div></div>`}</div><nav class="pn">${p?`<a href="#${p.no}">&larr; ${p.no}${ord(p.no)}</a>`:'<span></span>'}${n?`<a href="#${n.no}">${n.no}${ord(n.no)} &rarr;</a>`:''}</nav>`;
  if(x.video)play(x.video);scrollTo(0,0);
 }
 $('q').oninput=list;$('y').onchange=list;addEventListener('hashchange',route);list();route();

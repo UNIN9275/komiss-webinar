@@ -77,14 +77,14 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--mute);font-s
 .mod small{display:block;color:var(--mute);font-size:14px}
 details{margin-top:28px;border:1px solid #c6cfdd;border-radius:8px;background:#fff}
 summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:var(--blue)}
-.cv{padding:0 20px 20px;overflow-wrap:anywhere}
-.cv h3,.cv .section-title,.cv .title1,.cv .title2{font-size:17px;font-weight:700;margin:20px 0 8px}
+.cv{padding:0 20px 20px;overflow-wrap:anywhere;font-size:14px}
+.cv h3,.cv .section-title,.cv .title1,.cv .title2{font-size:15px;font-weight:700;margin:20px 0 8px}
 .cv .main-tt,.cv .container>h3:first-child{display:none}
 .cv .description{flex:1}
 .cv ul{margin:0;padding-left:20px}.cv li{margin:6px 0}
 .cv p{margin:8px 0}
 .cv .item{display:flex;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}
-.cv .year{flex:0 0 130px;color:var(--mute)}
+.cv .year{flex:0 0 130px;color:var(--mute)}.cv .year:empty{display:none}
 .cv .date,.cv .location{color:var(--mute)}
 .cv .position .date,.cv .position .location{display:block;margin:0}
 .cv .bullet,.cv .bullet2{display:none}
@@ -106,7 +106,7 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
 </style>
 </head>
 <body>
-<div class="soc"><div class="wrap"><img src="images/logo.png" alt="Korean Minimally Invasive Spine Surgery Society"></div></div>
+<div class="soc"><a class="wrap" href="#" style="display:block"><img src="images/logo.png" alt="Korean Minimally Invasive Spine Surgery Society"></a></div>
 <header><a class="wrap" href="#"><strong>KICS</strong><span>KOMISS International<br>Collaboration Symposium</span></a></header>
 <main class="wrap">
  <section id="list">
@@ -121,7 +121,7 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
  <article id="detail" hidden></article>
 </main>
 <footer><div class="wrap">KOMISS Webinar<br>Contact: 82-2-2273-8550 / medbox9275@gmail.com</div></footer>
-<script src="lectures.js?v=261209"></script>
+<script src="lectures.js?v=261209b"></script>
 <script>
 const TBA='Lecture details coming soon',L=window.LECTURES,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');

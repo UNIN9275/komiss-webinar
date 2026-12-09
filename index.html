@@ -131,7 +131,7 @@ const day=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-US',{year:'numeric
 function list(){
  const q=$('q').value.trim().toLowerCase(),y=$('y').value;
  const r=L.filter(x=>(!y||(x.date||'').startsWith(y))&&(!q||(x.title+' '+x.speaker).toLowerCase().includes(q)));
- $('grid').innerHTML=r.map(x=>`<li><a class="card" href="#${x.no}">${x.thumb?`<div class="cover pic"><img src="${esc(x.thumb)}" alt="" loading="lazy"></div>`:`<div class="cover has"><b>${x.no}<small>${ord(x.no)}</small></b><i>${esc(x.speaker)}</i>${x.photo?`<img class="ph" src="${P(esc(x.photo))}" alt="" loading="lazy">`:""}</div>`}<h2><span class="rb">${esc(String(x.no))}</span>${esc(x.title||TBA)}</h2><p>${day(x.date)}</p></a></li>`).join('');
+ $('grid').innerHTML=r.map(x=>`<li><a class="card" href="#${x.no}">${x.thumb?`<div class="cover pic"><img src="${esc(x.thumb)}" alt="" loading="lazy"></div>`:`<div class="cover has"><b>${x.no}<small>${ord(x.no)}</small></b><i>${esc(x.speaker)}</i>${x.photo?`<img class="ph" src="${P(esc(x.photo))}" alt="" loading="lazy">`:""}</div>`}<h2><span class="rb">${esc(String(x.no))}.</span>${esc(x.title||TBA)}</h2><p>${day(x.date)}</p></a></li>`).join('');
  $('count').textContent=r.length+(r.length===1?' lecture':' lectures');$('empty').hidden=r.length>0;
 }
 let hls;

@@ -103,6 +103,44 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
  .soc img{height:32px}.who img{width:104px}.who h2{font-size:18px}.cv .item{display:block}.notice{font-size:14px}
  #detail h1{font-size:22px} dl{grid-template-columns:112px 1fr}
 }
+/* 연간 일정 */
+.sch{margin:28px 0 8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 24px 26px}
+.sch-h{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+.sch-h h2{margin:0;font-size:22px;line-height:1.2}
+.sch-h p{margin:0;color:var(--mute);font-size:14px}
+.yrs{display:flex;gap:6px;margin-left:auto}
+.yrs button{height:38px;min-width:76px;padding:0 14px;border:1px solid #c6cfdd;border-radius:19px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+.yrs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 18px;padding:14px 18px;border-radius:10px;background:linear-gradient(90deg,#0b1630,#1b3f8f);color:#fff;font-size:15px}
+.nx b{color:var(--cyan);font-size:13px;letter-spacing:.08em}
+.nx strong{font-size:17px}
+.mcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:900px){.mcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1400px){.mcs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px;background:#fff}
+.mc .mh{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.mc .mh b{font-size:20px;line-height:1.2;color:var(--blue)}
+.mc .mh span{color:var(--mute);font-size:13px}
+.mc .mn{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.mc ol{list-style:none;margin:0;padding:0}
+.mc li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.mc time{flex:none;width:44px;font-size:13px;font-weight:700;color:var(--mute);padding-top:1px}
+.mc .t{font-size:14px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.mc a.t:hover{color:var(--blue);text-decoration:underline}
+.mc .s{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.mc .tag{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:12px;padding:3px 10px}
+.mc .tag{font-style:normal}
+.mc.done{background:#f7f9fc}
+.mc.done .t{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc.done li{padding:6px 0}
+.mc.done .mh b{color:#7b879c}
+.mc.done .tag{background:#e6ebf3;color:#5c6880}
+.mc.now{background:var(--navy);border:2px solid var(--cyan);box-shadow:0 6px 22px rgba(27,92,204,.28);color:#fff}
+.mc.now .mh b,.mc.now .mn{color:var(--cyan)}
+.mc.now .mh span,.mc.now time,.mc.now .s{color:#b9c6dd}
+.mc.now li{border-top-color:#2a3a5e}
+.mc.now .tag{background:var(--cyan);color:var(--navy)}
+@media(max-width:599px){.sch{padding:18px 14px 20px;margin-top:18px}.sch-h h2{font-size:19px}.yrs{margin-left:0}.yrs button{min-width:64px;height:36px}.mcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}.mc{flex:0 0 84%;scroll-snap-align:start}.nx{font-size:14px}.nx strong{font-size:15px}}
 </style>
 </head>
 <body>
@@ -110,6 +148,11 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
 <header><a class="wrap" href="#"><strong>KICS</strong><span>KOMISS International<br>Collaboration Symposium</span></a></header>
 <main class="wrap">
  <section id="list">
+  <section class="sch" aria-labelledby="schT">
+   <div class="sch-h"><h2 id="schT">Annual Schedule</h2><p>All times in KST (GMT+9) · Online (Zoom)</p><div class="yrs" id="yrs" role="tablist" aria-label="Schedule year"></div></div>
+   <p class="nx" id="nx" hidden></p>
+   <ul class="mcs" id="mcs"></ul>
+  </section>
   <div class="bar">
    <input id="q" type="search" placeholder="Search title or speaker" aria-label="Search title or speaker">
    <select id="y" aria-label="Year"><option value="">All years</option></select>
@@ -121,7 +164,8 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
  <article id="detail" hidden></article>
 </main>
 <footer><div class="wrap">KOMISS Webinar<br>Contact: 82-2-2273-8550 / medbox9275@gmail.com</div></footer>
-<script src="lectures.js?v=261209c"></script>
+<script src="lectures.js?v=261210a"></script>
+<script src="schedule.js?v=261210a"></script>
 <script>
 const TBA='Lecture details coming soon',L=window.LECTURES,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -153,6 +197,33 @@ function route(){
  $('detail').innerHTML=`<a class="back" href="#">&larr; All lectures</a><div class="player" id="player">Video coming soon</div><div class="no">${x.no}${ord(x.no)} KICS</div><h1>${esc(x.title||TBA)}</h1><dl>${row('Moderators',x.moderators.length?'<div class="mods">'+x.moderators.map(m=>`<div class="mod">${m.photo?`<img src="${P(esc(m.photo))}" alt="">`:''}<div>${esc(m.name)}<small>${esc(m.aff)}</small></div></div>`).join('')+'</div>':'')}</dl><div class="spk"><div class="spkL"><div class="top"><div class="pic">${x.crop?`<div class="crop" style="background-image:url('${P(esc(x.crop))}')"></div>`:''}${x.photo?`<img src="${P(esc(x.photo))}" alt="">`:''}</div><dl>${row('Level',x.online?'Basic / Advanced':'')}${row('Date',day(x.date)+(x.time?' / '+esc(x.time):''))}${row('Arrangement',x.online?'Online (Zoom)':'')}</dl></div><div class="who">${x.speaker?`<div><p>${x.speaker.includes(', ')&&!x.title?'Speakers':'Invited Speaker'}</p><h2>${esc(x.speaker)}</h2><p>${esc(x.affiliation)}</p></div>`:''}</div></div>${x.cv?`<div class="cv">${x.cv}</div>`:`<div></div>`}</div><nav class="pn">${p?`<a href="#${p.no}">&larr; ${p.no}${ord(p.no)}</a>`:'<span></span>'}${n?`<a href="#${n.no}">${n.no}${ord(n.no)} &rarr;</a>`:''}</nav>`;
  if(x.video)play(x.video);scrollTo(0,0);
 }
+// 연간 일정: 그날 21:00(KST)이 지나면 끝난 회차, 끝나지 않은 첫 회차를 강조
+const SC=window.SCHEDULE||[],MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const endOf=s=>Date.parse(s.date+'T21:00:00+09:00'),kstDay=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+let schY='',schCur=null;
+function talk(t){
+ const l=t.ref?L.find(x=>String(x.no)===t.ref):null,ti=l?l.title:t.title,sp=(l?l.speaker:t.speaker)||'';
+ const who=esc(sp)+(t.country?' · '+esc(t.country):'');
+ return `<li><time>${esc(t.time)}</time><div>${l?`<a class="t" href="#${esc(t.ref)}">${esc(ti)}</a>`:`<span class="t">${esc(ti||TBA)}</span>`}<span class="s">${who}</span></div></li>`;
+}
+function sched(){
+ if(!SC.length){document.querySelector('.sch').hidden=true;return}
+ const now=Date.now(),cur=SC.find(s=>endOf(s)>now)||null,today=kstDay();
+ if(cur!==schCur||!schY){schCur=cur;schY=(cur||SC[SC.length-1]).date.slice(0,4)}
+ const yrs=[...new Set(SC.map(s=>s.date.slice(0,4)))];
+ $('yrs').innerHTML=yrs.map(y=>`<button type="button" role="tab" aria-selected="${y===schY}" data-y="${y}">${y}</button>`).join('');
+ const lab=s=>{const d=new Date(s.date+'T00:00:00Z');return[MON[d.getUTCMonth()]+' '+d.getUTCDate(),WD[d.getUTCDay()]]};
+ if(cur){const[a,b]=lab(cur);$('nx').innerHTML=`<b>${cur.date===today?'TODAY':'NEXT SESSION'}</b><strong>${cur.no}${ord(cur.no)} KICS</strong><span>${a}, ${cur.date.slice(0,4)} (${b}) · ${esc(cur.talks[0].time)} KST</span>`;$('nx').hidden=false}else $('nx').hidden=true;
+ $('mcs').innerHTML=SC.filter(s=>s.date.startsWith(schY)).map(s=>{
+  const[a,b]=lab(s),st=s===cur?'now':endOf(s)<=now?'done':'';
+  const tag=st==='now'?(s.date===today?'TODAY':'NEXT'):st==='done'?'Ended':'';
+  return `<li class="mc ${st}"${st==='now'?' aria-current="date"':''}><div class="mh"><b>${a}</b><span>${b}</span></div><div class="mn">${s.no}${ord(s.no)} KICS</div>${tag?`<em class="tag">${tag}</em>`:''}<ol>${s.talks.map(talk).join('')}</ol></li>`;
+ }).join('');
+ const box=$('mcs'),c=box.querySelector('.now');box.scrollLeft=c&&box.scrollWidth>box.clientWidth?c.offsetLeft-box.offsetLeft:0;
+}
+$('yrs').onclick=e=>{const b=e.target.closest('button');if(b){schY=b.dataset.y;sched()}};
+setInterval(()=>{const c=SC.find(s=>endOf(s)>Date.now())||null;if(c!==schCur)sched()},60000);
+sched();
 $('q').oninput=list;$('y').onchange=list;addEventListener('hashchange',route);list();route();
 </script>
 </body>

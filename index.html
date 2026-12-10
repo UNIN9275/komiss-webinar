@@ -165,7 +165,7 @@ summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:18px;color:va
 </main>
 <footer><div class="wrap">KOMISS Webinar<br>Contact: 82-2-2273-8550 / medbox9275@gmail.com</div></footer>
 <script src="lectures.js?v=261210a"></script>
-<script src="schedule.js?v=261210a"></script>
+<script src="schedule.js?v=261210b"></script>
 <script>
 const TBA='Lecture details coming soon',L=window.LECTURES,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -203,7 +203,7 @@ const endOf=s=>Date.parse(s.date+'T21:00:00+09:00'),kstDay=()=>new Date(Date.now
 let schY='',schCur=null;
 function talk(t){
  const l=t.ref?L.find(x=>String(x.no)===t.ref):null,ti=l?l.title:t.title,sp=(l?l.speaker:t.speaker)||'';
- const who=esc(sp)+(t.country?' · '+esc(t.country):'');
+ const who=esc(sp)+(l?(l.affiliation?' · '+esc(l.affiliation):''):(t.country?' · '+esc(t.country):''));
  return `<li><time>${esc(t.time)}</time><div>${l?`<a class="t" href="#${esc(t.ref)}">${esc(ti)}</a>`:`<span class="t">${esc(ti||TBA)}</span>`}<span class="s">${who}</span></div></li>`;
 }
 function sched(){
